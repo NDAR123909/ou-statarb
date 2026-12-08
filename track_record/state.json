@@ -1,7 +1,31 @@
 {
-  "last_run": "2026-12-04",
-  "last_refit": "2026-12-01",
-  "models": {},
-  "positions": {},
-  "blocked": {}
+  "last_run": "2026-12-08",
+  "last_refit": "2026-12-08",
+  "models": {
+    "GS/MS": {
+      "a": "GS",
+      "b": "MS",
+      "beta": 0.9336521067588814,
+      "half_life": 10.52719756378542,
+      "adf_pvalue": 0.0036819334334685767,
+      "entry_z": 0.4,
+      "exit_z": 0.0,
+      "z_window": 32,
+      "max_hold": 32
+    }
+  },
+  "positions": {
+    "GS/MS": {
+      "qty_a": 17.0,
+      "qty_b": -77.0,
+      "g": 13842.882929530275,
+      "side": 1,
+      "entered": "2026-12-08",
+      "entry_z": -0.679291929688115,
+      "hold": 0
+    }
+  },
+  "blocked": {
+    "GS/MS": 0
+  }
 }

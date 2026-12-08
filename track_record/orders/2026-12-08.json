@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-08",
+    "pair": "GS/MS",
+    "action": "entry",
+    "z": -0.679291929688115,
+    "symbol": "GS",
+    "qty": 17.0,
+    "intended_price": 801.5,
+    "reference_price": 802.21,
+    "filled": false,
+    "fill_price": null,
+    "order_id": "82266471-a8ab-4bac-bf13-f6ec294f7eb7",
+    "status": "OrderStatus.ACCEPTED"
+  },
+  {
+    "date": "2026-12-08",
+    "pair": "GS/MS",
+    "action": "entry",
+    "z": -0.679291929688115,
+    "symbol": "MS",
+    "qty": -77.0,
+    "intended_price": 167.29,
+    "reference_price": 167.285,
+    "filled": false,
+    "fill_price": null,
+    "order_id": "aef9fc52-eed3-41cb-94a9-c44a30757fa5",
+    "status": "OrderStatus.ACCEPTED"
+  }
+]
