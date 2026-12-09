@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-08",
+  "last_run": "2026-12-09",
   "last_refit": "2026-12-08",
   "models": {
     "GS/MS": {
@@ -22,7 +22,7 @@
       "side": 1,
       "entered": "2026-12-08",
       "entry_z": -0.679291929688115,
-      "hold": 0
+      "hold": 1
     }
   },
   "blocked": {
