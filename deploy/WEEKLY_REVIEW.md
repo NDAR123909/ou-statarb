@@ -24,7 +24,11 @@ choosing the tidiest one.
 
 **Competition.** LTP Liquidity Arena 2026, **Track A "Logic Frontier"**. Team
 **NDAR**. Phase I (Sandbox Elimination) **Jul 20 – Aug 21 2026** — CLOSED, we
-finished **#6 of 30 and advanced**.
+finished **#6 of 30 and advanced**. **Phase II — CLOSED 2026-11-04 15:59 UTC.
+Final: 4th of 30 finalists** (organizer's announcement, 2026-11-06): score
+82.2, return +2.6% (equity 1,025.78), Sharpe 1.21. Outside the prizes, 1.8
+points behind 3rd. The agent was stopped and disabled at 21:11 UTC 11-04.
+**What remains is the close-out agenda** (newest agenda in this file).
 
 **Phase II (Mainnet Duel Finals) runs 2026-09-09 → 2026-11-04.** ~~Sep 7 –
 Oct 31~~ — **both** dates were wrong in this file since July; corrected from
@@ -92,7 +96,10 @@ flattened: an open position at the bell counts at its mark. The 23:50/23:55/
 23:58 UTC crons on 11-04 run after the bell and are post-phase readings. The
 last budget period overlapping scoring is 16:00 UTC 11-03 → 15:59 UTC 11-04,
 covered by the 16:30 UTC 11-03 spend pass. The end-of-phase procedure is in the
-week 13 agenda.
+week 13 agenda. **The final Sharpe excludes the last, incomplete UTC day
+(11-04)** (organizer, Zach | LTP, Telegram, 2026-11-04 ~04:08 UTC, answering
+PSJeevaa). Only completed UTC days count, each a return from the first to the
+last hourly snapshot of that day. So 11-04 moves PnL, ROI and MDD only.
 
 **Phase I scores do NOT carry into Phase II** — every team resets to 1,000 USDT
 (organizer, 2026-08-13). Phase I is worth advancement and evidence, nothing
@@ -1880,8 +1887,9 @@ section existed; that is what it is for.
 | ~~**DEPLOY fixes 2 and 3 + the 12000 budget.**~~ **DONE 2026-10-05 03:19:59 UTC, verified** — check printed `None True`, env printed `12000`, `self-check PASS`, `automation session ras_59c1d803-… (opening budget 12000 per session)`; pid 129816, flat, bar 646. Original: Two files, **never one**: `deploy/ltp_agent.py` and `deploy/ltp_broker.py` — the new agent with the old broker runs, then raises `AttributeError: budget_left` at every entry signal, caught as `bar_error`, and never enters again. On the droplet: `git fetch origin claude/offline-competition-deploy-nuk5tz`; `git checkout origin/claude/offline-competition-deploy-nuk5tz -- deploy/ltp_agent.py deploy/ltp_broker.py`; the check `.venv/bin/python -c "from deploy.ltp_broker import RapidXBroker; from deploy.ltp_agent import AgentConfig, intrabar_stop; print(RapidXBroker().budget_left(), AgentConfig().intrabar_stop)"` must print **`None True`**; then the operator edits `/root/ltp.env` by hand — `LTP_AUTOMATION_MAX_TOTAL=12000` and `LTP_AUTOMATION_CONSENT_TEXT` rewritten in their own words, **never pasted into chat** — and checks `( set -a; source /root/ltp.env; set +a; .venv/bin/python -c "from deploy.ltp_agent import automation_max_total; print(automation_max_total())" )` prints **12000**; then `systemctl restart ltp-agent`. **Verify** in the journal: `self-check PASS` and `automation session ras_… (opening budget 12000 per session)`. The restart moves the refit hour one earlier (~07:00 → ~06:00 UTC) | 2026-10-05 | closed — **first intra-bar firing, if any, is audited at the week 10 review** |
 | ~~**SETTLE THE END-OF-PHASE PROCEDURE.**~~ **SETTLED at the 11-01 final review, and simplified by the entry freeze.** The agent runs frozen (`deploy/ENTRY_FREEZE`) and flat to the bell; a frozen agent cannot re-enter after the committee's closes, so the 08:59 MST stop is no longer needed. **Stop and disable `ltp-agent` any time after 15:59 UTC 11-04.** Keep the spend crons through the 11-03 → 11-04 period, and the 23:58 publish cron until the Reasoning Log package is published. Revoke keys and retire the droplet only after the results are published and the log's receipt is confirmed. Original: The bell is 15:59 UTC Wed 11-04 (08:59 MST)… stop and disable at the bell, because `reconcile_positions` could re-enter after the committee's closes | 2026-10-27 | settled 11-01 |
 | ~~**DEPLOY THE ENTRY FREEZE**~~ **DONE 2026-11-01 21:38:50 UTC, verified** (`self-check PASS`, `entry freeze ON`, `entries FROZEN`). (2026-11-01 decision.) Two files plus `touch deploy/ENTRY_FREEZE`, then a restart. Steps, checks and the rollback (`acc8b64`, never `HEAD`) are in the week 13 entry. Verify `entry freeze ON` in the journal and `entries FROZEN` in `status.py`. Then record when the book goes flat | 2026-11-01 | **operator, tonight or at the next :10–:50 window** |
+| **GET THE TRACK A FIELD STATISTICS** (teams registered; active in Phase I; Phase I eliminations, with reasons; finalists still active at the Phase II close). Asked 2026-10-12. The organizer granted permission to cite and promised the figures "after the conclusion of Phase II"; none have arrived. **Follow-up advised 12-13**, in the same thread. Record the figures here, verbatim, when they come. Until then, claim only the announced placements | 2026-10-12 (recorded 12-13) | one more nudge if nothing by ~12-27, then close as unanswered |
 | ~~**ASK THE ORGANIZER: is a Phase II Reasoning Log required, in what format, by when?**~~ **ANSWERED 2026-10-28: yes, same requirements as Phase I, within one week of the close** | 2026-10-27 | closed — the build row below |
-| **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3 | 2026-10-28 | final build 11-05; send by 11-08 |
+| **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3. **11-08: NOT STARTED.** The operator was waiting for organizer instructions, and none came. Advised that the 10-28 answer is the instruction ("same requirements as Phase I … within one week after the competition ends"). Send now through the Phase I route, and resubmit if a different mechanism is announced later. **SENT 2026-11-08** by the operator to `events@liquiditytech.com`, with `phase2_submission.tar.gz` attached and `ai_deep_review.jsonl.gz` as a Google Drive link. ~~Awaiting receipt; record it here when it comes.~~ **CLOSED 2026-12-13 without an explicit receipt, on the operator's decision.** The organizer raised no problem in five weeks, and the results were already final. Keys, crons and droplet (close-out agenda items 4 and 6) are no longer gated on it | 2026-10-28 | closed 12-13 | final build 11-05; send by 11-08; **hard deadline 15:59 UTC Wed 11-11** |
 
 > **Table hygiene, 2026-08-12.** Three rows above this line had been stranded
 > *below* the closing horizontal rule since 2026-08-09 — outside the table, where
@@ -8942,9 +8950,269 @@ deterministic):
     sit in the Reasoning Log.
   - The optional freeze now, to keep XAUT/PAXG from losing more before the
     bell, is the operator's call.
+- **Why was the close omitted? The operator asked whether any justification
+  exists. None holds up, and there was no weighed decision: "close first"
+  was never put on the table.** The framings that shaped the plan:
+  1. **The standing rules were over-read.** "No manual orders" and "no
+     non-maintenance flatten via `LTP_MAINTENANCE_WINDOWS`" became "only the
+     agent's normal exits may close". They ban routes, not an honest, logged
+     agent close; `flatten_everything` already existed.
+  2. **Expected profit was used where the purpose was removing variance.**
+     The positions were in profit and near exit, so waiting looked cheap.
+     Closing would have cost ~1 USDT in fees and bought ~12 points of P(top 3).
+  3. **"Can only refuse risk, never add or remove any" was treated as a pure
+     virtue** of the switch. Minimal change is a real principle, but it made
+     the switch unable to produce the flat book its odds assumed.
+  4. **The evidence was on the page twice:** "an early exit is what we want",
+     and the operator's own question about the four open positions. Both
+     times I answered restart safety instead.
+
+  **For the post-mortem's next-version list: a freeze must ship with
+  flatten-and-freeze as its default.** And any plan's odds must be checked
+  against what the plan actually does.
+- **The operator asked whether the record could say the positions were kept
+  open on purpose, as a "cushion".** Advised no:
+  - it contradicts the reasoning recorded on the day;
+  - open positions are variance, not a cushion;
+  - our trades cannot affect rivals.
+
+  The honest version keeps the luck: an oversight in execution, a plan still
+  ~82–85% to hold, and the ~1-in-6 bad case happened.
+- **Organizer, 11-04: 11-04 does not count toward the final Sharpe.** So the
+  `need.py` "does NOT count" case applies: Sharpe fixed at ~1.21, and 3rd
+  needs ~1043–1045 at the bell. Out of reach with XAUT/PAXG. Any 11-04
+  trading moves only PnL and ROI.
+- **RE-FROZEN ~04:28 UTC 11-04** (`touch deploy/ENTRY_FREEZE`, operator),
+  effective at the 05:00 bar, with the book flat. **Close-out agenda item 1's
+  first step is therefore already done.** What remains at the bell is
+  `systemctl stop ltp-agent && systemctl disable ltp-agent` after 15:59 UTC.
+  Verify `entry freeze ON` in the journal after 05:01. Disclosed in
+  `LTP_STRATEGY.md`; Reasoning Log updated.
+  **Verified: `entry freeze ON` at 05:00:21 UTC 11-04.**
+- **~05:00 UTC 11-04: PSJeevaa traded again**, equity 1016.01 → 1014.30 (the
+  operator's sighting). It falls on 11-04, so it moves only their PnL and ROI.
+  Our score is now fixed (flat, frozen, Sharpe 1.21). **We pass them only if
+  they fall to ~1000 by the bell** (`scratchpad/psj.py`): another ~−14, about
+  −1.4%, or roughly 5× their typical daily swing. A sliver, outside our control.
 - **The realistic path:** the ~02:00 UTC refit selects a pair other than
   PAXG/XAUT, and one or two reversions of the +5–9 size seen on 10-31 land
   before 15:00. The pinned model's ~7% stands.
+
+### 11-04 17:14 UTC — after the bell: 4th, provisional
+
+> **CONFIRMED 2026-11-06** by the organizer's announcement of the final
+> results: 4th of 30 finalists. See the 11-06 entry below.
+
+The operator's phone screenshot of the board at 10:14 MST, after the 15:59 UTC
+bell. Our PnL reads exactly our frozen equity (+25.78), so this is very likely
+the final calculation. **Provisional until the organizer announces results.**
+
+```
+ 1 Imnzzz    91.2   +58.85 |  4 NDAR       82.2   +25.78   (equity 1025.78, flat since 11-03)
+ 2 TDB       87.2  +163.91 |  5 Stream4AI  76.8   +20.84
+ 3 PSJeevaa  84.0   +10.15 |  6 Kinance    76.5   +44.48
+```
+
+- **4th, 1.8 points out of the prizes.** PSJeevaa traded again on 11-04 and
+  fell 16.01 → 10.15, short of the ~1000 equity at which we would have passed
+  them.
+- The MDD column is cut off on the phone view. Confirm from a full board, or
+  from the announcement, before the post-mortem's final sections are written.
+- **Still to do (close-out agenda):** stop and disable the agent; the
+  Reasoning Log blanks, the final build after the 11-04 23:55 fills snapshot,
+  and the send by 11-08; crons; post-mortem; keys and droplet after results
+  and receipt.
+
+### 11-04 21:11 UTC — agent stopped and disabled; the Reasoning Log is complete
+
+- **Stopped and disabled** at 21:11 UTC (`Removed .../ltp-agent.service`).
+  Status: `inactive/dead`, equity **1025.78**, flat. **No position was open at
+  the bell**: flat since 11-03.
+- **The organizer's AI gateway key expired at ~16:00 UTC 11-04, after the
+  bell:** `401 Authentication Error`; `sentinel_degraded` 3 → 4;
+  `ai_assessment_unavailable` 27 → 33, one per bar from 16:00. No effect on
+  anything scored. The spend crons will now fail harmlessly; remove them.
+- **Ledger query (Phase II window):**
+  - **78 entries**, all closed;
+  - stops: **19 intra-bar, 1 bar, 6 unlabelled** (pre-10-05);
+  - **16 `entry_freeze` skips**;
+  - **the 10-30 outage window had 2 entries, both PAXG/XAUT (16:00, 21:00),
+    both `screened: false`**, and both stopped.
+- **`deploy/REASONING_LOG_PHASE2.md`: every blank is filled.**
+  - The re-freeze and stop times, and no position at the bell.
+  - The stop counts. The ten firings to 10-25 are audited; the nine later
+    ones, eight on PAXG/XAUT, are disclosed as not individually audited.
+  - The two unscreened outage entries.
+  - The final numbers: 1025.78, +2.58%, Sharpe 1.21, MDD 4.0%, score 82.2,
+    4th as displayed, the organizer's announcement governing.
+  - **Edge over all 78 trips: +25.78 net, about +0.33 a trip, t ≈ 0.6.** Still
+    indistinguishable from zero, with most of the gain in the week of 10-25.
+- A local final build on the published data printed `STATUS final`: no
+  refusal, archive 0.99 MB.
+- **Close-out agenda:** item 1 is DONE. Item 3 remains: the droplet's final
+  build after the 11-04 23:55 fills snapshot, then the email.
+
+### 2026-11-06 — the official result: 4th of 30 finalists
+
+The organizer's Telegram announcement of the Track A final winners (the
+operator's screenshot, 11-06). **The final top three are Imnzzz, TDB and
+PSJeevaa.** Team NDAR is **4th of 30 finalists**: score 82.2, return +2.6%,
+Sharpe 1.21, MDD 4.0%. That matches the post-bell board of 11-04 exactly, so
+the provisional reading stood, and close-out agenda item 2 is DONE.
+
+- **Outside the prizes by 1.8 points** (PSJeevaa 84.0). The prizes were
+  10,000 / 5,000 / 3,000 USD for 1st / 2nd / 3rd.
+- **The cause is recorded, and does not change:** the 11-01 freeze waited for
+  the open positions instead of closing them. The leftover 1000SHIB/DOGE lost
+  ~9 USDT on 11-02, a counted day. Closing at 21:39 UTC 11-01 models at ~87.2,
+  2nd. That was my execution omission, not missing information (11-01 and
+  11-03 entries).
+- **A pool-size discrepancy, recorded rather than resolved.** The announcement
+  says **30 finalists**. The scorer reproduction since 10-12 assumed **25 teams
+  in the Phase II pool**, from the board (week 10 entry). Possibly five
+  finalists never showed as scored rows; that is a guess, not checked. It does
+  not touch the rank, which comes from the announcement. It does mean the
+  ±1.5-clipped fit was tuned on a pool that may not be the one the organizer
+  z-scored over. Its R² of 0.994 says the shape was right; the population count
+  is unconfirmed.
+- **`deploy/REASONING_LOG_PHASE2.md` §8 now states the announced result**,
+  in place of "4th as displayed; the announcement governs". **If the droplet's
+  final build already ran,** re-run it after checking out the narrative again
+  (two minutes, nothing else changes). If the email has already gone, leave it:
+  the earlier wording was true and deferred to this announcement.
+- **Still open (close-out agenda):** item 3, the Reasoning Log build and
+  email by Sun 11-08; item 4, the crons; item 5, the post-mortem's final
+  sections; item 6, keys and droplet after the receipt; and the new item 8
+  below.
+
+### 2026-11-08 — the Phase II Reasoning Log: final build done on the droplet
+
+The operator hadn't started: they were waiting for organizer instructions, and
+none came. Advised that the 10-28 answer is the instruction. The droplet then
+checked out the tip (`5fca516`) and ran `reasoning_log.py --phase II --archive`:
+
+```
+Phase II: 2026-09-08T16:00:00+00:00 <= ts < 2026-11-04T16:00:00+00:00
+reading deploy/ltp_ledger.jsonl (209.6 MB)
+  reasoning.jsonl            9215 records    3.63 MB
+  ai_deep_review.jsonl.gz   21336 records   56.99 MB   (NOT in the archive)
+  fills snapshots              58 files  (2026-09-08 .. 2026-11-04)
+  outside the window      5161 before, 19 after, 0 undated
+  archive  /root/ou-statarb/phase2_submission.tar.gz  1.35 MB
+```
+
+- **No refusal, no unparseable lines, no placeholder note.** The build was
+  after the window closed, so it is not PARTIAL. 58 snapshots for 58 days, so
+  no day is missing. **I said `STATUS final` would show on the console; it
+  doesn't. It is line 4 of `MANIFEST.txt`.** **Checked by grep on the
+  droplet:** `STATUS  final`, `unparseable lines skipped 0`, `days with no
+  fills snapshot none`. The email archive was copied to the PC (1316 KB).
+- **The 19 "after" are the post-bell bars** (16:00 → the 21:11 stop: the
+  `ai_assessment_unavailable` records and the like). They are correctly out of
+  the package.
+- **The deep-review file came in at 56.99 MB**, against the ~58 MB estimate.
+- **The 23:58 cron will publish `track_record/phase2_submission/`** to
+  `live/track-record` (the advisory file stays out through its nested
+  `.gitignore`). That commit is the public timestamp of the package.
+- **Left:** scp both files to the PC, put the advisory file on Drive with a
+  link, email `events@liquiditytech.com`, and record the receipt. Deadline
+  15:59 UTC Wed 11-11.
+- **The operator's archive was checked before sending** (uploaded copy,
+  extracted in the scratchpad): all 60 files match the manifest's SHA-256s,
+  `REASONING_LOG.md` is byte-identical to the tip's
+  `REASONING_LOG_PHASE2.md`, and all 9,215 records fall inside the window
+  (78 `enter`, 306 `operation`, 3 `entry_freeze`, 0 advisory). Manifest
+  SHA-256 of the advisory file: `38c60da7…592a0cf`, 56,988,249 bytes. I
+  didn't see that file's PC copy checked against it.
+- **SENT 2026-11-08** to `events@liquiditytech.com`: the archive attached,
+  the advisory file as a Google Drive link. **Awaiting the organizer's
+  receipt.** Three days inside the deadline.
+
+### 2026-12-13 — the field-size statistics: a follow-up, five weeks on
+
+**The record sat untouched from 11-08 to 12-13.** So the freshness test
+(close-out item 8) went red around 11-18 and stayed red. This entry is what
+actually happened, not a date bump. The operator reports that the
+organizer's Telegram has been silent since 11-09, after the winners'
+announcement.
+
+- **A request never recorded until now.** On 2026-10-12 the operator emailed
+  `events@liquiditytech.com` for Track A's Phase I field statistics: teams
+  registered, teams that actively traded from 07-20 to 08-21, and teams
+  eliminated, with reasons. The aim was to describe the field accurately on
+  GitHub and on a résumé instead of estimating it.
+- **The organizer's reply** (Organizing Committee, via Tracey, CC Elaine
+  Wang and Gigi Deng): *"Yes, the figures may be cited publicly and attributed
+  to LTP. The detailed Track A Phase I participation and elimination
+  statistics will be consolidated and shared after the conclusion of Phase
+  II."* Nothing has arrived since. **Permission to cite is granted, in
+  writing.** The figures are not yet in hand.
+- **Why it matters here.** The record has never settled the field size. In
+  July it said "top 30 of a 29-team field". The Phase I board showed only the
+  top 30. Phase II announced "30 finalists", but our scorer fit assumed 25
+  scored rows (11-06 entry). Only the organizer can resolve these.
+- **Advised: send the follow-up now**, in the same thread, quoting their
+  promise. Ask the original three questions, plus how many of the 30
+  finalists were still active at the close. If no receipt ever came for the
+  Phase II Reasoning Log, add a line asking them to confirm it. If there's
+  no answer in about two weeks, send one more nudge, then stop.
+- **Until the figures arrive, claim only what is announced:** 4th of 30
+  finalists in Phase II (11-06 announcement) and 6th in Phase I, advanced. Do
+  not size the wider field from our own estimates.
+- **Unknown, asked of the operator 12-13:** whether the Reasoning Log receipt
+  ever came, and the state of close-out items 4 (crons) and 6 (keys,
+  droplet). The record still lists all of them as open.
+  - **Receipt: the operator's decision, not a fact.** No explicit receipt,
+    and none will be asked for. The operator's view: had anything been
+    wrong, the organizer would have said so. Five weeks of silence after
+    final results makes that a low-cost call. **Closed on that basis.** The
+    optional confirm-receipt line is dropped from the follow-up.
+  - **So items 4 and 6 are no longer gated.** Before the droplet is
+    destroyed, copy off what lives only there. The full ledger (Phase I and
+    II, ~210 MB) and the deep-review files are on the droplet alone.
+    `live/track-record` holds only the Phase II ledger slice, the state
+    history and the published packages. Crons and keys: state not yet
+    reported.
+
+### 2026-12-13 07:06 UTC — the droplet's data copied off, verified by hash
+
+Before retirement, `git status --short --ignored` on the droplet listed
+everything not on GitHub. `live/track-record` was level with origin, with
+nothing unpushed. All five crons were still installed. Since 11-04 the two AI
+spend lines had been failing every night against the expired key, and the
+record/fills/publish trio had kept committing nightly rows.
+
+**`droplet_archive.tar.gz`, 75 MB, sha256
+`a73e27e1bf9ab63bf4b25623147fb3a55bae9ca709cb2d9b004a64e60283c4b7`.** It
+matched by `Get-FileHash` on the operator's PC after scp. Contents (`keep/`):
+
+```
+ltp_ledger.jsonl          209,565,256  the full ledger, both phases (advisory records included)
+phase1_submission.tar.gz    9,481,175  the exact Phase I archive emailed in August
+ltp_agent_journal.txt         256,035  journalctl -u ltp-agent (see the note below)
+ltp_state.json / ltp_hwm.json          final agent state and high-water mark
+ltp_ledger.test.jsonl / ltp_state.test.json   pre-competition shakeout data
+crontab_final.txt                      the five cron lines as installed
+var_log/ltp_ai.log, ltp_fills.log, ltp_record.log
+```
+
+- **Left out on purpose:**
+  - `/root/ltp.env` and `.rapidx/`: credentials and session state.
+  - `ENTRY_FREEZE`: an empty switch file.
+  - `ou_statarb.egg-info/`: build output.
+  - `phase2_submission.tar.gz` and the Phase II `ai_deep_review.jsonl.gz`:
+    already on the PC and Drive since 11-08. The deep-review file can also
+    be rebuilt from the ledger.
+- **The journal is only 256 KB** for four months of hourly bars, so journald
+  has likely rotated the early part away. The ledger is the complete record;
+  the journal is a convenience. Not checked how far back it reaches.
+- **Two pastes wrapped long lines**, splitting `tar` and `cp` into fragments.
+  The shell tried to execute data files ("Permission denied"); nothing was
+  harmed. Commands under ~50 characters worked. **For the operator's
+  terminal, keep pasted lines short.**
+- **Next:** a second copy on Drive. Then `crontab -r`, revoke the LTP trading
+  key and the GitHub deploy key, and destroy the droplet (check backups,
+  snapshots and reserved IPs for leftover billing).
 
 ---
 
@@ -8966,9 +9234,11 @@ normal glances.
      possible after the bell. A post-bell trade is unscored, and the
      committee closes it.
    - Record the times, and whether the book was flat at the bell.
-2. **The final board:** read the rank only from a board whose MDD column is
-   populated (ours should read 4.0%), or from the organizer's announced
-   results. The bell falls in the 16:00 UTC glitch hour.
+2. **~~The final board~~ DONE 2026-11-06: 4th of 30 finalists**, from the
+   organizer's announcement (MDD 4.0%, as expected). Original: read the rank
+   only from a board whose MDD column is populated (ours should read 4.0%), or
+   from the organizer's announced results. The bell falls in the 16:00 UTC
+   glitch hour.
 3. **The Reasoning Log (deadline 15:59 UTC Wed 11-11; target Sun 11-08):**
    - **I fill the blanks:** when the book went flat; the stop time and any
      position at the bell; the count of unscreened entries in the 10-30
@@ -8997,6 +9267,12 @@ normal glances.
    confirmed.
 7. Optional, after all of that: `stop_facts()` reads the whole ledger
    (10-31 entry). Only worth fixing if the tool is kept.
+8. **The freshness test will go red about 10 days after the last entry**
+   (`tests/test_review_log.py::test_review_log_is_not_stale`, limit 10 days),
+   whether or not the project continues. Once the close-out is finished, decide
+   explicitly: either keep appending, or retire the test with a commit that
+   says the competition record is closed. **Never fix it by editing a date**
+   (the test's own rule). Added 11-06.
 
 
 **Also since 10-30 04:45:** +3 entries and +3 stops, all PAXG/XAUT (the only
