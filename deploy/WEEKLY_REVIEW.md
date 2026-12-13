@@ -9174,6 +9174,46 @@ announcement.
     history and the published packages. Crons and keys: state not yet
     reported.
 
+### 2026-12-13 07:06 UTC — the droplet's data copied off, verified by hash
+
+Before retirement, `git status --short --ignored` on the droplet listed
+everything not on GitHub. `live/track-record` was level with origin, with
+nothing unpushed. All five crons were still installed. Since 11-04 the two AI
+spend lines had been failing every night against the expired key, and the
+record/fills/publish trio had kept committing nightly rows.
+
+**`droplet_archive.tar.gz`, 75 MB, sha256
+`a73e27e1bf9ab63bf4b25623147fb3a55bae9ca709cb2d9b004a64e60283c4b7`.** It
+matched by `Get-FileHash` on the operator's PC after scp. Contents (`keep/`):
+
+```
+ltp_ledger.jsonl          209,565,256  the full ledger, both phases (advisory records included)
+phase1_submission.tar.gz    9,481,175  the exact Phase I archive emailed in August
+ltp_agent_journal.txt         256,035  journalctl -u ltp-agent (see the note below)
+ltp_state.json / ltp_hwm.json          final agent state and high-water mark
+ltp_ledger.test.jsonl / ltp_state.test.json   pre-competition shakeout data
+crontab_final.txt                      the five cron lines as installed
+var_log/ltp_ai.log, ltp_fills.log, ltp_record.log
+```
+
+- **Left out on purpose:**
+  - `/root/ltp.env` and `.rapidx/`: credentials and session state.
+  - `ENTRY_FREEZE`: an empty switch file.
+  - `ou_statarb.egg-info/`: build output.
+  - `phase2_submission.tar.gz` and the Phase II `ai_deep_review.jsonl.gz`:
+    already on the PC and Drive since 11-08. The deep-review file can also
+    be rebuilt from the ledger.
+- **The journal is only 256 KB** for four months of hourly bars, so journald
+  has likely rotated the early part away. The ledger is the complete record;
+  the journal is a convenience. Not checked how far back it reaches.
+- **Two pastes wrapped long lines**, splitting `tar` and `cp` into fragments.
+  The shell tried to execute data files ("Permission denied"); nothing was
+  harmed. Commands under ~50 characters worked. **For the operator's
+  terminal, keep pasted lines short.**
+- **Next:** a second copy on Drive. Then `crontab -r`, revoke the LTP trading
+  key and the GitHub deploy key, and destroy the droplet (check backups,
+  snapshots and reserved IPs for leftover billing).
+
 ---
 
 ## Close-out agenda — from the bell, Wed 2026-11-04 15:59 UTC (08:59 MST)
