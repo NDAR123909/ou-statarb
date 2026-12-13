@@ -1887,6 +1887,7 @@ section existed; that is what it is for.
 | ~~**DEPLOY fixes 2 and 3 + the 12000 budget.**~~ **DONE 2026-10-05 03:19:59 UTC, verified** — check printed `None True`, env printed `12000`, `self-check PASS`, `automation session ras_59c1d803-… (opening budget 12000 per session)`; pid 129816, flat, bar 646. Original: Two files, **never one**: `deploy/ltp_agent.py` and `deploy/ltp_broker.py` — the new agent with the old broker runs, then raises `AttributeError: budget_left` at every entry signal, caught as `bar_error`, and never enters again. On the droplet: `git fetch origin claude/offline-competition-deploy-nuk5tz`; `git checkout origin/claude/offline-competition-deploy-nuk5tz -- deploy/ltp_agent.py deploy/ltp_broker.py`; the check `.venv/bin/python -c "from deploy.ltp_broker import RapidXBroker; from deploy.ltp_agent import AgentConfig, intrabar_stop; print(RapidXBroker().budget_left(), AgentConfig().intrabar_stop)"` must print **`None True`**; then the operator edits `/root/ltp.env` by hand — `LTP_AUTOMATION_MAX_TOTAL=12000` and `LTP_AUTOMATION_CONSENT_TEXT` rewritten in their own words, **never pasted into chat** — and checks `( set -a; source /root/ltp.env; set +a; .venv/bin/python -c "from deploy.ltp_agent import automation_max_total; print(automation_max_total())" )` prints **12000**; then `systemctl restart ltp-agent`. **Verify** in the journal: `self-check PASS` and `automation session ras_… (opening budget 12000 per session)`. The restart moves the refit hour one earlier (~07:00 → ~06:00 UTC) | 2026-10-05 | closed — **first intra-bar firing, if any, is audited at the week 10 review** |
 | ~~**SETTLE THE END-OF-PHASE PROCEDURE.**~~ **SETTLED at the 11-01 final review, and simplified by the entry freeze.** The agent runs frozen (`deploy/ENTRY_FREEZE`) and flat to the bell; a frozen agent cannot re-enter after the committee's closes, so the 08:59 MST stop is no longer needed. **Stop and disable `ltp-agent` any time after 15:59 UTC 11-04.** Keep the spend crons through the 11-03 → 11-04 period, and the 23:58 publish cron until the Reasoning Log package is published. Revoke keys and retire the droplet only after the results are published and the log's receipt is confirmed. Original: The bell is 15:59 UTC Wed 11-04 (08:59 MST)… stop and disable at the bell, because `reconcile_positions` could re-enter after the committee's closes | 2026-10-27 | settled 11-01 |
 | ~~**DEPLOY THE ENTRY FREEZE**~~ **DONE 2026-11-01 21:38:50 UTC, verified** (`self-check PASS`, `entry freeze ON`, `entries FROZEN`). (2026-11-01 decision.) Two files plus `touch deploy/ENTRY_FREEZE`, then a restart. Steps, checks and the rollback (`acc8b64`, never `HEAD`) are in the week 13 entry. Verify `entry freeze ON` in the journal and `entries FROZEN` in `status.py`. Then record when the book goes flat | 2026-11-01 | **operator, tonight or at the next :10–:50 window** |
+| **GET THE TRACK A FIELD STATISTICS** (teams registered; active in Phase I; Phase I eliminations, with reasons; finalists still active at the Phase II close). Asked 2026-10-12. The organizer granted permission to cite and promised the figures "after the conclusion of Phase II"; none have arrived. **Follow-up advised 12-13**, in the same thread. Record the figures here, verbatim, when they come. Until then, claim only the announced placements | 2026-10-12 (recorded 12-13) | one more nudge if nothing by ~12-27, then close as unanswered |
 | ~~**ASK THE ORGANIZER: is a Phase II Reasoning Log required, in what format, by when?**~~ **ANSWERED 2026-10-28: yes, same requirements as Phase I, within one week of the close** | 2026-10-27 | closed — the build row below |
 | **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3. **11-08: NOT STARTED.** The operator was waiting for organizer instructions, and none came. Advised that the 10-28 answer is the instruction ("same requirements as Phase I … within one week after the competition ends"). Send now through the Phase I route, and resubmit if a different mechanism is announced later. **SENT 2026-11-08** by the operator to `events@liquiditytech.com`, with `phase2_submission.tar.gz` attached and `ai_deep_review.jsonl.gz` as a Google Drive link. **Awaiting receipt; record it here when it comes.** Then keys, crons and droplet (close-out agenda items 4 and 6) | 2026-10-28 | final build 11-05; send by 11-08; **hard deadline 15:59 UTC Wed 11-11** |
 
@@ -9126,6 +9127,41 @@ reading deploy/ltp_ledger.jsonl (209.6 MB)
 - **SENT 2026-11-08** to `events@liquiditytech.com`: the archive attached,
   the advisory file as a Google Drive link. **Awaiting the organizer's
   receipt.** Three days inside the deadline.
+
+### 2026-12-13 — the field-size statistics: a follow-up, five weeks on
+
+**The record sat untouched from 11-08 to 12-13.** So the freshness test
+(close-out item 8) went red around 11-18 and stayed red. This entry is what
+actually happened, not a date bump. The operator reports that the
+organizer's Telegram has been silent since 11-09, after the winners'
+announcement.
+
+- **A request never recorded until now.** On 2026-10-12 the operator emailed
+  `events@liquiditytech.com` for Track A's Phase I field statistics: teams
+  registered, teams that actively traded from 07-20 to 08-21, and teams
+  eliminated, with reasons. The aim was to describe the field accurately on
+  GitHub and on a résumé instead of estimating it.
+- **The organizer's reply** (Organizing Committee, via Tracey, CC Elaine
+  Wang and Gigi Deng): *"Yes, the figures may be cited publicly and attributed
+  to LTP. The detailed Track A Phase I participation and elimination
+  statistics will be consolidated and shared after the conclusion of Phase
+  II."* Nothing has arrived since. **Permission to cite is granted, in
+  writing.** The figures are not yet in hand.
+- **Why it matters here.** The record has never settled the field size. In
+  July it said "top 30 of a 29-team field". The Phase I board showed only the
+  top 30. Phase II announced "30 finalists", but our scorer fit assumed 25
+  scored rows (11-06 entry). Only the organizer can resolve these.
+- **Advised: send the follow-up now**, in the same thread, quoting their
+  promise. Ask the original three questions, plus how many of the 30
+  finalists were still active at the close. If no receipt ever came for the
+  Phase II Reasoning Log, add a line asking them to confirm it. If there's
+  no answer in about two weeks, send one more nudge, then stop.
+- **Until the figures arrive, claim only what is announced:** 4th of 30
+  finalists in Phase II (11-06 announcement) and 6th in Phase I, advanced. Do
+  not size the wider field from our own estimates.
+- **Unknown, asked of the operator 12-13:** whether the Reasoning Log receipt
+  ever came, and the state of close-out items 4 (crons) and 6 (keys,
+  droplet). The record still lists all of them as open.
 
 ---
 
