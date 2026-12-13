@@ -1889,7 +1889,7 @@ section existed; that is what it is for.
 | ~~**DEPLOY THE ENTRY FREEZE**~~ **DONE 2026-11-01 21:38:50 UTC, verified** (`self-check PASS`, `entry freeze ON`, `entries FROZEN`). (2026-11-01 decision.) Two files plus `touch deploy/ENTRY_FREEZE`, then a restart. Steps, checks and the rollback (`acc8b64`, never `HEAD`) are in the week 13 entry. Verify `entry freeze ON` in the journal and `entries FROZEN` in `status.py`. Then record when the book goes flat | 2026-11-01 | **operator, tonight or at the next :10–:50 window** |
 | **GET THE TRACK A FIELD STATISTICS** (teams registered; active in Phase I; Phase I eliminations, with reasons; finalists still active at the Phase II close). Asked 2026-10-12. The organizer granted permission to cite and promised the figures "after the conclusion of Phase II"; none have arrived. **Follow-up advised 12-13**, in the same thread. Record the figures here, verbatim, when they come. Until then, claim only the announced placements | 2026-10-12 (recorded 12-13) | one more nudge if nothing by ~12-27, then close as unanswered |
 | ~~**ASK THE ORGANIZER: is a Phase II Reasoning Log required, in what format, by when?**~~ **ANSWERED 2026-10-28: yes, same requirements as Phase I, within one week of the close** | 2026-10-27 | closed — the build row below |
-| **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3. **11-08: NOT STARTED.** The operator was waiting for organizer instructions, and none came. Advised that the 10-28 answer is the instruction ("same requirements as Phase I … within one week after the competition ends"). Send now through the Phase I route, and resubmit if a different mechanism is announced later. **SENT 2026-11-08** by the operator to `events@liquiditytech.com`, with `phase2_submission.tar.gz` attached and `ai_deep_review.jsonl.gz` as a Google Drive link. **Awaiting receipt; record it here when it comes.** Then keys, crons and droplet (close-out agenda items 4 and 6) | 2026-10-28 | final build 11-05; send by 11-08; **hard deadline 15:59 UTC Wed 11-11** |
+| **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3. **11-08: NOT STARTED.** The operator was waiting for organizer instructions, and none came. Advised that the 10-28 answer is the instruction ("same requirements as Phase I … within one week after the competition ends"). Send now through the Phase I route, and resubmit if a different mechanism is announced later. **SENT 2026-11-08** by the operator to `events@liquiditytech.com`, with `phase2_submission.tar.gz` attached and `ai_deep_review.jsonl.gz` as a Google Drive link. ~~Awaiting receipt; record it here when it comes.~~ **CLOSED 2026-12-13 without an explicit receipt, on the operator's decision.** The organizer raised no problem in five weeks, and the results were already final. Keys, crons and droplet (close-out agenda items 4 and 6) are no longer gated on it | 2026-10-28 | closed 12-13 | final build 11-05; send by 11-08; **hard deadline 15:59 UTC Wed 11-11** |
 
 > **Table hygiene, 2026-08-12.** Three rows above this line had been stranded
 > *below* the closing horizontal rule since 2026-08-09 — outside the table, where
@@ -9162,6 +9162,17 @@ announcement.
 - **Unknown, asked of the operator 12-13:** whether the Reasoning Log receipt
   ever came, and the state of close-out items 4 (crons) and 6 (keys,
   droplet). The record still lists all of them as open.
+  - **Receipt: the operator's decision, not a fact.** No explicit receipt,
+    and none will be asked for. The operator's view: had anything been
+    wrong, the organizer would have said so. Five weeks of silence after
+    final results makes that a low-cost call. **Closed on that basis.** The
+    optional confirm-receipt line is dropped from the follow-up.
+  - **So items 4 and 6 are no longer gated.** Before the droplet is
+    destroyed, copy off what lives only there. The full ledger (Phase I and
+    II, ~210 MB) and the deep-review files are on the droplet alone.
+    `live/track-record` holds only the Phase II ledger slice, the state
+    history and the published packages. Crons and keys: state not yet
+    reported.
 
 ---
 
