@@ -7,8 +7,11 @@
 2026-11-04) closed at 15:59 UTC 11-04, and the agent was stopped and disabled
 at 21:11 UTC that day. **Final: 4th of 30 finalists** (organizer's
 announcement, 2026-11-06). What remains is the close-out agenda in
-`deploy/WEEKLY_REVIEW.md`: the Reasoning Log submission, crons, the
-post-mortem, and key and droplet retirement. Before answering questions about
+`deploy/WEEKLY_REVIEW.md`. **The droplet was destroyed on 2026-12-13.**
+`live/track-record` is frozen, and cold-start step 6 below no longer applies.
+The full ledger survives only in the operator's `droplet_archive.tar.gz` (PC
+and Drive). Remaining: the post-mortem's final sections, and LTP revoking the
+trading key (the site now blocks the US). Before answering questions about
 it, reviewing its performance, or changing anything under `deploy/`, read
 **`deploy/WEEKLY_REVIEW.md`** — it is the durable record that survives context
 loss: standing rules and scoring, what each weekly review decided and why,

@@ -1887,6 +1887,7 @@ section existed; that is what it is for.
 | ~~**DEPLOY fixes 2 and 3 + the 12000 budget.**~~ **DONE 2026-10-05 03:19:59 UTC, verified** — check printed `None True`, env printed `12000`, `self-check PASS`, `automation session ras_59c1d803-… (opening budget 12000 per session)`; pid 129816, flat, bar 646. Original: Two files, **never one**: `deploy/ltp_agent.py` and `deploy/ltp_broker.py` — the new agent with the old broker runs, then raises `AttributeError: budget_left` at every entry signal, caught as `bar_error`, and never enters again. On the droplet: `git fetch origin claude/offline-competition-deploy-nuk5tz`; `git checkout origin/claude/offline-competition-deploy-nuk5tz -- deploy/ltp_agent.py deploy/ltp_broker.py`; the check `.venv/bin/python -c "from deploy.ltp_broker import RapidXBroker; from deploy.ltp_agent import AgentConfig, intrabar_stop; print(RapidXBroker().budget_left(), AgentConfig().intrabar_stop)"` must print **`None True`**; then the operator edits `/root/ltp.env` by hand — `LTP_AUTOMATION_MAX_TOTAL=12000` and `LTP_AUTOMATION_CONSENT_TEXT` rewritten in their own words, **never pasted into chat** — and checks `( set -a; source /root/ltp.env; set +a; .venv/bin/python -c "from deploy.ltp_agent import automation_max_total; print(automation_max_total())" )` prints **12000**; then `systemctl restart ltp-agent`. **Verify** in the journal: `self-check PASS` and `automation session ras_… (opening budget 12000 per session)`. The restart moves the refit hour one earlier (~07:00 → ~06:00 UTC) | 2026-10-05 | closed — **first intra-bar firing, if any, is audited at the week 10 review** |
 | ~~**SETTLE THE END-OF-PHASE PROCEDURE.**~~ **SETTLED at the 11-01 final review, and simplified by the entry freeze.** The agent runs frozen (`deploy/ENTRY_FREEZE`) and flat to the bell; a frozen agent cannot re-enter after the committee's closes, so the 08:59 MST stop is no longer needed. **Stop and disable `ltp-agent` any time after 15:59 UTC 11-04.** Keep the spend crons through the 11-03 → 11-04 period, and the 23:58 publish cron until the Reasoning Log package is published. Revoke keys and retire the droplet only after the results are published and the log's receipt is confirmed. Original: The bell is 15:59 UTC Wed 11-04 (08:59 MST)… stop and disable at the bell, because `reconcile_positions` could re-enter after the committee's closes | 2026-10-27 | settled 11-01 |
 | ~~**DEPLOY THE ENTRY FREEZE**~~ **DONE 2026-11-01 21:38:50 UTC, verified** (`self-check PASS`, `entry freeze ON`, `entries FROZEN`). (2026-11-01 decision.) Two files plus `touch deploy/ENTRY_FREEZE`, then a restart. Steps, checks and the rollback (`acc8b64`, never `HEAD`) are in the week 13 entry. Verify `entry freeze ON` in the journal and `entries FROZEN` in `status.py`. Then record when the book goes flat | 2026-11-01 | **operator, tonight or at the next :10–:50 window** |
+| **ASK LTP TO REVOKE THE TRADING API KEY.** It could not be deleted by the operator: `liquiditytech.com` now geo-blocks the US (12-13). The droplet is destroyed and the key is IP-bound to its released address with Withdraw/Transfer OFF, so the risk is low (12-13 entry). Ask `events@liquiditytech.com` to disable every API key on Team NDAR's account; send no key material; no VPN | 2026-12-13 | with the field-statistics follow-up, or separately; close when LTP confirms |
 | **GET THE TRACK A FIELD STATISTICS** (teams registered; active in Phase I; Phase I eliminations, with reasons; finalists still active at the Phase II close). Asked 2026-10-12. The organizer granted permission to cite and promised the figures "after the conclusion of Phase II"; none have arrived. **Follow-up advised 12-13**, in the same thread. Record the figures here, verbatim, when they come. Until then, claim only the announced placements | 2026-10-12 (recorded 12-13) | one more nudge if nothing by ~12-27, then close as unanswered |
 | ~~**ASK THE ORGANIZER: is a Phase II Reasoning Log required, in what format, by when?**~~ **ANSWERED 2026-10-28: yes, same requirements as Phase I, within one week of the close** | 2026-10-27 | closed — the build row below |
 | **SUBMIT THE PHASE II REASONING LOG.** Deadline **15:59 UTC Wed 11-11** (conservative reading); **target: send by Sun 11-08**. ~~The build~~ **BUILT 2026-10-28** (`reasoning_log.py --phase`, `deploy/REASONING_LOG_PHASE2.md`, `tests/test_reasoning_log_phase2.py`). ~~Deploy the two files, dry run on the droplet~~ **DONE 10-28 21:14** (deep-review file 50.99 MB, ~58 MB by the bell; email archive 1.05 MB). Left: fill the three blanks after the close, final build after the 11-04 23:55 snapshot, email with the deep-review file **linked from a file share**, record the receipt. Steps in week 13 agenda item 3. **11-08: NOT STARTED.** The operator was waiting for organizer instructions, and none came. Advised that the 10-28 answer is the instruction ("same requirements as Phase I … within one week after the competition ends"). Send now through the Phase I route, and resubmit if a different mechanism is announced later. **SENT 2026-11-08** by the operator to `events@liquiditytech.com`, with `phase2_submission.tar.gz` attached and `ai_deep_review.jsonl.gz` as a Google Drive link. ~~Awaiting receipt; record it here when it comes.~~ **CLOSED 2026-12-13 without an explicit receipt, on the operator's decision.** The organizer raised no problem in five weeks, and the results were already final. Keys, crons and droplet (close-out agenda items 4 and 6) are no longer gated on it | 2026-10-28 | closed 12-13 | final build 11-05; send by 11-08; **hard deadline 15:59 UTC Wed 11-11** |
@@ -9214,6 +9215,52 @@ var_log/ltp_ai.log, ltp_fills.log, ltp_record.log
   key and the GitHub deploy key, and destroy the droplet (check backups,
   snapshots and reserved IPs for leftover billing).
 
+### 2026-12-13 — the droplet is destroyed; the trading key outlives it
+
+The operator reports every step done except one:
+- the archive copied to Drive;
+- `crontab -r` (verified: `no crontab for root`);
+- the GitHub deploy key deleted, and the expired PAT if it was still listed;
+- **the droplet destroyed**, with backups, snapshots and reserved IPs checked.
+
+**Not done: the LTP trading API key.** `liquiditytech.com/en/auth/login` now
+shows *"Due to legal and regulatory requirements, our products and services
+are not available in United States."* The operator used the same site from
+the US throughout both phases (top-up, the 09-16 key rotation), so the block
+is new since the close. **Do not get around it with a VPN.** The block is
+legal and regulatory, and going around it would break their terms to fix a
+low risk.
+
+**The risk of the key staying live is low:**
+- **Locked to `68.183.209.2`,** the droplet's IP, now back in DigitalOcean's
+  pool. Using the key needs that IP **and** the secret.
+- **The secret lived only in `/root/ltp.env` on the destroyed droplet.** It
+  was deliberately left out of `droplet_archive.tar.gz`, and the standing
+  rule kept every credential out of chat. The one key exposed by screenshot
+  during the 09-16 rotation was deleted that day.
+- **Withdraw OFF, Transfer OFF.** At worst, someone could trade an account
+  holding LTP's competition capital. Nothing can leave it.
+
+**Action: ask the organizer to revoke it** (Open commitments). Put this in
+the field-statistics follow-up if it hasn't been sent, or in a short separate
+email if it has. Ask them to disable every API key on Team NDAR's account.
+**Send no key material:** the request doesn't need it, and none is held now.
+The standing rule applies: if a reply asks for funds, credentials or anything
+beyond revoking the key, stop.
+
+**The droplet no longer exists. From now on:**
+- **`live/track-record` is frozen.** Its last commit is the final nightly
+  publish before `crontab -r`. Nothing will push to it again.
+- **Cold start step 6 (live truth on the droplet) no longer applies.** Step 4
+  still works: it reads `live/track-record` from GitHub.
+- **The full ledger lives only in `droplet_archive.tar.gz`**, on the
+  operator's PC and Drive (sha256 `a73e27e1…283c4b7`, entry above).
+- **Close-out agenda:** items 1–4 and 6 are done, apart from the trading key,
+  which is now with the organizer. Item 5, the post-mortem's final sections,
+  is the one real piece of work left. Item 7 is moot (`stop_facts()` ran on
+  the droplet). Item 8 remains: keep appending, or retire the freshness test
+  explicitly.
+
 ---
 
 ## Close-out agenda — from the bell, Wed 2026-11-04 15:59 UTC (08:59 MST)
@@ -9251,7 +9298,9 @@ normal glances.
      --archive`), and emails `phase2_submission.tar.gz` to
      `events@liquiditytech.com` with `ai_deep_review.jsonl.gz` linked.
    - Record the receipt.
-4. **Crons:**
+4. **~~Crons~~ DONE 2026-12-13: `crontab -r`; `crontab -l` printed `no
+   crontab for root`.** All five lines had stayed installed until then (see
+   the 12-13 entries). Original:
    - remove the two spend lines after the bell (`crontab -e`, by hand). The
      last scored period, 16:00 11-03 → 15:59 11-04, is covered by the 16:30
      11-03 pass;
@@ -9262,7 +9311,12 @@ normal glances.
    - every stop 10-26 → close;
    - the ×1.5 decision judged against its stated premise, not its outcome;
    - the freeze, judged the same way.
-6. **Keys and droplet:** revoke the trading and AI keys, and retire the
+6. **~~Keys and droplet~~ DONE 2026-12-13, except the LTP trading key.** The
+   droplet is destroyed, and the GitHub deploy key and expired PAT are deleted.
+   The AI key expired at the bell. **The trading key is still live:** the LTP
+   site now geo-blocks the US, so it can't be deleted from here. Handed to
+   the organizer by email (Open commitments). Original: revoke the trading
+   and AI keys, and retire the
    droplet, only after the results are published and the log's receipt is
    confirmed.
 7. Optional, after all of that: `stop_facts()` reads the whole ledger
