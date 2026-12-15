@@ -1,17 +1,17 @@
 {
-  "last_run": "2026-12-11",
-  "last_refit": "2026-12-08",
+  "last_run": "2026-12-15",
+  "last_refit": "2026-12-15",
   "models": {
     "GS/MS": {
       "a": "GS",
       "b": "MS",
-      "beta": 0.9336521067588814,
-      "half_life": 10.52719756378542,
-      "adf_pvalue": 0.0036819334334685767,
+      "beta": 0.9192492826854924,
+      "half_life": 10.351480288526998,
+      "adf_pvalue": 0.005043500279173166,
       "entry_z": 0.4,
       "exit_z": 0.0,
-      "z_window": 32,
-      "max_hold": 32
+      "z_window": 31,
+      "max_hold": 31
     }
   },
   "positions": {
@@ -22,7 +22,7 @@
       "side": 1,
       "entered": "2026-12-08",
       "entry_z": -0.679291929688115,
-      "hold": 3
+      "hold": 4
     }
   },
   "blocked": {
