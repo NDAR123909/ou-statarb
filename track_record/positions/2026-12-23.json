@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-23",
+  "taken_at_utc": "2026-12-24T01:50:12.358931+00:00",
+  "account": {
+    "equity": 100111.28,
+    "cash": 99161.88,
+    "long_market_value": 13863.84,
+    "short_market_value": -12914.44,
+    "buying_power": 368311.18,
+    "last_equity": 100075.71
+  },
+  "positions": [
+    {
+      "symbol": "GS",
+      "qty": 17.0,
+      "avg_entry_price": 807.202353,
+      "current_price": 815.52,
+      "market_value": 13863.84,
+      "unrealized_pl": 141.399999,
+      "side": "long"
+    },
+    {
+      "symbol": "MS",
+      "qty": -77.0,
+      "avg_entry_price": 167.332468,
+      "current_price": 167.72,
+      "market_value": -12914.44,
+      "unrealized_pl": -29.839964,
+      "side": "short"
+    }
+  ],
+  "fills": []
+}
