@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-29",
+    "pair": "GS/MS",
+    "action": "exit_model_dropped",
+    "z": null,
+    "symbol": "GS",
+    "qty": -17.0,
+    "intended_price": null,
+    "reference_price": 813.525,
+    "filled": false,
+    "fill_price": null,
+    "order_id": "141c8a60-c1cd-4e5b-86f8-5baa4b232f49",
+    "status": "OrderStatus.ACCEPTED"
+  },
+  {
+    "date": "2026-12-29",
+    "pair": "GS/MS",
+    "action": "exit_model_dropped",
+    "z": null,
+    "symbol": "MS",
+    "qty": 77.0,
+    "intended_price": null,
+    "reference_price": 166.83,
+    "filled": false,
+    "fill_price": null,
+    "order_id": "220eb2fd-327f-4cf3-b710-5386a118fc27",
+    "status": "OrderStatus.ACCEPTED"
+  }
+]
