@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-30",
+  "taken_at_utc": "2026-12-31T01:55:01.101519+00:00",
+  "account": {
+    "equity": 100114.1,
+    "cash": 100114.1,
+    "long_market_value": 0.0,
+    "short_market_value": 0.0,
+    "buying_power": 400456.4,
+    "last_equity": 100150.59
+  },
+  "positions": [],
+  "fills": [
+    {
+      "order_id": "141c8a60-c1cd-4e5b-86f8-5baa4b232f49",
+      "symbol": "GS",
+      "qty": -17.0,
+      "price": 812.948235,
+      "submitted_at": "2026-12-30T09:00:35.757938+00:00",
+      "filled_at": "2026-12-30T14:34:06.549541+00:00",
+      "status": "filled"
+    },
+    {
+      "order_id": "220eb2fd-327f-4cf3-b710-5386a118fc27",
+      "symbol": "MS",
+      "qty": 77.0,
+      "price": 167.115584,
+      "submitted_at": "2026-12-30T09:00:35.644313+00:00",
+      "filled_at": "2026-12-30T14:32:29.866614+00:00",
+      "status": "filled"
+    }
+  ]
+}
