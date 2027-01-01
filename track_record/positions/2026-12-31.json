@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "taken_at_utc": "2027-01-01T02:05:24.581224+00:00",
+  "account": {
+    "equity": 100113.8,
+    "cash": 100113.8,
+    "long_market_value": 0.0,
+    "short_market_value": 0.0,
+    "buying_power": 400455.2,
+    "last_equity": 100113.8
+  },
+  "positions": [],
+  "fills": []
+}
